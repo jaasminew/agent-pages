@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IzMzwBbfraF+hVDnYnSTRBEDQNarUL8rqmy1ivjPJmc='; style-src 'unsafe-inline'"></head><body><p id="report-data" data-iv="Bw17wrxDM7Bnbqrx" data-ciphertext="yD8WJ8xP3wA0IBIpi9zu0H9UQBkOE9REC2cC0092X4QoPj98KTrDUKN5Z6C0iBiwxD8zIQiVRpPrv5/3z+k3KfeFbWVqZC+/oiafWfU0LjUWo/x6CB0Sq5Re7lUAn3o2AMrEAwMbPz1n/R951aUdp9MIVoOh3fH9ng4PI1xNG9UoVnl4k60AV8rGzMc//DPrhMZf4ukuzI7G4b+wD88pSX42eefzNKyatZ1nt1CSlO/lcIfBYRonzQOELC5KBUcLBSEzEfrqx5jRzYOoVNNsRQvtcB1P6PrWOZqmaMYLEsm/SJvTYsoZRU3hTIzyjKpYfY6pt8qwAO490G1kE99EuSJdVVFxODeDw4VSp/9hHBzO/EXwDjU+jUdhalguEVH05yzClfcqtj365OvX+e3aUz+pjMHiGK1je0SUoQn55l3EGlKAylmZcDinjOpEwDQ/QxAyZh4OXkqz6KqwTUwL7fSJMKCakGBW1lBPXSmBeFJInAqY/mdG4SbZZuedi1l85DhC6yGm/hur9aPwK7pNkw2NJjAvnuccebS1q8PPQMf386szzH3pae3selaCY81eSRkhRehpVIVWXV1OGnoZd7KSFooHwPR7YjzYPXFjvBhccICEMorMWYxiQrJyjeMboPql5E/5AESomqocHn62h/hU8ydHHxwMW22P3j5rY+FhSOI236+zqolqwxNDfyn2g8ZjF/HnC0pJfuIMbSY6ZkJ7XDCOk5k7uvfIAcpbvcR8TEoPGMOkwGRoCyP6KIR5Whzl04/I69Rzj1WW71YjkEdwtxH5X5ZJQvc214Etv8uTZ0oM+9L8ey19AGZbqiqLoM9jYb/BMTpniyOLl5vb4/lLVAPjhztka/drQbuBibbF/aJQONfUVdIvVA8wfyZiG5ZxvXbkrHdseNQCGua9Iht2Kl6IxcnK1dgP6eKjemXwz9y6EiEtrPalX5OmtUR31mtb2eeEvZXJYYwdid9vWcs4QxItSB8UHm+rUB7RIDKpqF3K2Ddqjr5xSsmYfP4NWcvWx4pTJhjpNtB7enEXuKrmjfp5ZeyvxjETAeidweR2NIoqzORcjTu1vXkNuzijoL8X9fwZclKCZonMhEo1A0YAP+Fn22E5L4M5BR/MNLtbR4EDS8SeN0BbQ+pB34uMrFLh9oHoNmbFAVL9fJipgGPUjtxMmsM5ZUzsRUCjsPSi4D3G8K6rjmoQlcZEXRNh/W11LmYwHM4q07F4eTrWsR/FB6u0Q0qjU+VnDv6BHSf9ooCNrSCOUuTC1czi6L1ylo4JAckcIkOTJDG++Lv38s5/0vRddbMTgxrNTyvuvGeXUuzgLWLvKxZ5G8IilbwNfCE8OYSnI8Txam8P1StHY5nO7I4b0k9F5V3l62CVPEfSf1WiAXSYvTlY8CnBUvEpQtSn10QB2XeOdN0WlbQhXFiUF0XOv9AwhR2z4tIlGA7bkWT2"></p><script>(async () => {
+  try {
+    const fragment = location.hash.slice(1);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(fragment)) throw new Error();
+    const bytes = base64 => Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey(
+      'raw', bytes(fragment.replace(/-/g, '+').replace(/_/g, '/') + '='), 'AES-GCM', false, ['decrypt']);
+    const data = document.getElementById('report-data').dataset;
+    const html = await crypto.subtle.decrypt({name:'AES-GCM', iv:bytes(data.iv), tagLength:128},
+      key, bytes(data.ciphertext));
+    const report = new DOMParser().parseFromString(new TextDecoder().decode(html), 'text/html');
+    document.title = report.title;
+    document.head.append(...report.head.querySelectorAll('style'));
+    document.body.replaceWith(report.body);
+  } catch {
+    document.getElementById('report-data').textContent = 'This link is incomplete or has expired';
+  }
+})();</script></body></html>
